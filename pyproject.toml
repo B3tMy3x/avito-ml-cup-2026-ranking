@@ -1,0 +1,20 @@
+[project]
+name = "avito-mlcup-2026-repro"
+version = "1.0.0"
+description = "Reproducible solution repository for Avito ML Cup 2026 (Best Single Model + Final Blend #88 & #89)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "polars>=1.0.0",
+    "scipy>=1.11.0",
+]
+
+[project.optional-dependencies]
+l1 = [
+    "lightgbm>=4.3.0",
+    "catboost>=1.2.5",
+    "numba>=0.59.0",
+    "jax>=0.4.30",
+    "optax>=0.2.2",
+]

@@ -1,0 +1,17 @@
+# Heavy binary artifacts & local outputs (distributed separately via zip archive)
+**/artifacts/
+data/
+outputs/
+*.npy
+*.npz
+*.parquet
+*.pkl
+*.zip
+
+# Python / OS noise
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.DS_Store
+*.egg-info/

@@ -1,0 +1,121 @@
+# V3.5 Causal-TF 384d Ranker: 96 views (82 V3 views + 14 transductive fresh 2-hop graph features).
+[model]
+d_model = 384
+n_heads = 8
+n_history_layers = 4
+n_blocks = 4
+ffn_multiplier = 2
+dropout = 0.1
+retrieval_slots = 16
+extra_dense_v2 = true
+extra_dense_v35 = true
+use_v35_pair = true
+history_arch = "causal_tf"
+use_plr = true
+use_rich_cross_bias = true
+use_next_item_head = true
+dcn_layers = 2
+pop_dropout = 0.35
+
+[view]
+inputs = [
+  { file = "seq_cv_invd20", scaling = "log_count", rank_and_z = true },
+  { file = "seq_cv_pop", scaling = "log_count" },
+  { file = "seq_cv_norm", scaling = "log_count" },
+  { file = "it_hist_all_luo", scaling = "log_count", rank_and_z = true },
+  { file = "it_hist_et1_luo", scaling = "log_count" },
+  { file = "it_hist_et2_luo", scaling = "log_count" },
+  { file = "it_hist_et3_luo", scaling = "log_count" },
+  { file = "it_hist_et4_luo", scaling = "log_count" },
+  { file = "xp_imp_c50", scaling = "log_count", rank_and_z = true },
+  { file = "xp_cat_excess", scaling = "clip_10", rank_and_z = true },
+  { file = "it_hist_to_imp", scaling = "clip_10", rank_and_z = true },
+  { file = "sem1024_mean", scaling = "clip_10", rank_and_z = true },
+  { file = "sem1024_max", scaling = "clip_10" },
+  { file = "sem1024_prior", scaling = "clip_10" },
+  { file = "sem256_mean", scaling = "clip_10", rank_and_z = true },
+  { file = "sem256_max", scaling = "clip_10" },
+  { file = "sem256_prior", scaling = "clip_10" },
+  { file = "ctx_nd_hcent", scaling = "clip_10" },
+  { file = "ctx_nd_knn_f1", scaling = "clip_10" },
+  { file = "ctx_nd_knn_h", scaling = "clip_10" },
+  { file = "ctx_nd_knn_h_dev", scaling = "clip_10" },
+  { file = "ctx_nd_knn_u", scaling = "clip_10" },
+  { file = "ctx_nd_knn_u_dev", scaling = "clip_10" },
+  { file = "ctx_nd_max", scaling = "clip_10" },
+  { file = "ctx_nd_top5h", scaling = "clip_10" },
+  { file = "ctx_nd_top5u", scaling = "clip_10" },
+  { file = "ctx_nd_ucent", scaling = "clip_10" },
+  { file = "ctx_hn_top1w", scaling = "clip_10" },
+  { file = "ctx_hn_rrw", scaling = "clip_10" },
+  { file = "ctx_hn_bestrk", scaling = "clip_10" },
+  { file = "ctx_hn_margin", scaling = "clip_10" },
+  { file = "ctx_hn_soft05", scaling = "clip_10" },
+  { file = "ctx_hn_e1_rrw", scaling = "clip_10" },
+  { file = "ctx_hs_mutual", scaling = "clip_10" },
+  { file = "ctx_hs_k128", scaling = "clip_10" },
+  { file = "ctx_hs_e1", scaling = "clip_10" },
+  { file = "ctx_hs_t10", scaling = "clip_10" },
+  # 17 rich_v3 features
+  { file = "fn_et5_10", scaling = "clip_10" },
+  { file = "fn_src1", scaling = "clip_10" },
+  { file = "fn_src_other", scaling = "clip_10" },
+  { file = "fn_ratio_et2", scaling = "clip_5", rank_and_z = true },
+  { file = "fn_ratio_et3", scaling = "clip_5" },
+  { file = "fn_ratio_et4", scaling = "clip_5" },
+  { file = "fn_ratio_et5_10", scaling = "clip_5" },
+  { file = "fn_ratio_src1", scaling = "clip_5", rank_and_z = true },
+  { file = "idctr_log_ex", scaling = "clip_10" },
+  { file = "idctr_rate", scaling = "clip_5", rank_and_z = true },
+  { file = "idctr_resid", scaling = "clip_5", rank_and_z = true },
+  { file = "idctr_recency", scaling = "clip_5" },
+  { file = "up_log_feeds", scaling = "clip_10" },
+  { file = "up_cat_click_rate", scaling = "clip_5", rank_and_z = true },
+  { file = "up_f1_pref", scaling = "clip_5" },
+  { file = "up_f4_pref", scaling = "clip_5" },
+  { file = "up_f5_pref", scaling = "clip_5" },
+  # 28 pair 2-hop collaborative graph features (proven +0.0048 SOLO!)
+  { file = "pr_hHaff", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_hHpeak", scaling = "clip_10" },
+  { file = "pr_hHcnt", scaling = "clip_10" },
+  { file = "pr_hHsq", scaling = "clip_10" },
+  { file = "pr_hHdeg", scaling = "clip_10" },
+  { file = "pr_hHsum", scaling = "clip_10" },
+  { file = "pr_hHcntn", scaling = "clip_10" },
+  { file = "pr_hCaff", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_hCpeak", scaling = "clip_10" },
+  { file = "pr_hCcnt", scaling = "clip_10" },
+  { file = "pr_hCsq", scaling = "clip_10" },
+  { file = "pr_hCdeg", scaling = "clip_10" },
+  { file = "pr_hCsum", scaling = "clip_10" },
+  { file = "pr_hCcntn", scaling = "clip_10" },
+  { file = "pr_cHaff", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_cHpeak", scaling = "clip_10" },
+  { file = "pr_cHcnt", scaling = "clip_10" },
+  { file = "pr_cHsq", scaling = "clip_10" },
+  { file = "pr_cHdeg", scaling = "clip_10" },
+  { file = "pr_cHsum", scaling = "clip_10" },
+  { file = "pr_cHcntn", scaling = "clip_10" },
+  { file = "pr_cCaff", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_cCpeak", scaling = "clip_10" },
+  { file = "pr_cCcnt", scaling = "clip_10" },
+  { file = "pr_cCsq", scaling = "clip_10" },
+  { file = "pr_cCdeg", scaling = "clip_10" },
+  { file = "pr_cCsum", scaling = "clip_10" },
+  { file = "pr_cCcntn", scaling = "clip_10" },
+  # 14 Transductive Fresh 2-Hop Graph features (pair_tvt: 6.4M fresh val/test histories, exact 1/37th train density!)
+  { file = "pr_tvt_hHaff", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_tvt_hHpeak", scaling = "clip_10" },
+  { file = "pr_tvt_hHcnt", scaling = "clip_10" },
+  { file = "pr_tvt_hHsq", scaling = "clip_10" },
+  { file = "pr_tvt_hHdeg", scaling = "clip_10" },
+  { file = "pr_tvt_hHsum", scaling = "clip_10" },
+  { file = "pr_tvt_hHcntn", scaling = "clip_10" },
+  { file = "pr_tvt_cHaff", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_tvt_cHpeak", scaling = "clip_10" },
+  { file = "pr_tvt_cHcnt", scaling = "clip_10" },
+  { file = "pr_tvt_cHsq", scaling = "clip_10" },
+  { file = "pr_tvt_cHdeg", scaling = "clip_10", rank_and_z = true },
+  { file = "pr_tvt_cHsum", scaling = "clip_10" },
+  { file = "pr_tvt_cHcntn", scaling = "clip_10" },
+]

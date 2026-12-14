@@ -1,0 +1,51 @@
+{
+  "tag88": "88_final_hybrid_pfbin_fhfix",
+  "tag89": "89_final_privhedge_pmdcg_fhfix",
+  "lam_88": 0.03,
+  "deb88": 0.0,
+  "deb89": -0.15,
+  "clamp_deb": true,
+  "ultrapf_w": 0.25,
+  "ultrapf_lam": 0.01,
+  "blend89_mode": "pm_dcg",
+  "blend89_temp": 2.5,
+  "uniform_89": true,
+  "lks89": 0.05,
+  "top_modern": [
+    "v35_bigru384_pair_tvt_kd2_s0_ft",
+    "v35_pt256_pair_tvt_kd2_s0",
+    "v3_sota384_pt256_pair_kd_s0_ft",
+    "ods16"
+  ],
+  "models_88": [
+    ["jax_v3_v35", "gbdt_v35_expl_pf_bin", true],
+    ["jax_v3_v35", "lk4_v3_kd2", false],
+    ["jax_v3_v35", "v35_bigru384_pair_tvt_kd2_s0_ft", true],
+    ["jax_v3_v35", "v35_bigru384_pair_tvt_kd2_s0", true],
+    ["jax_v3_v35", "v35_pt256_pair_tvt_kd2_s0", true],
+    ["jax_v3_v35", "v3_sota256_pt256_pair_s0", true],
+    ["jax_v3_v35", "v3_sota384_bigru_pair_kd_s0", true],
+    ["jax_v3_v35", "v3_sota384_bigru_s0", true],
+    ["jax_v3_v35", "v3_sota384_pt256_pair_kd_s0_ft", true],
+    ["jax_v3_v35", "v3_sota384_pt256_pair_kd_s0", true],
+    ["jax_v3_v35", "v3_sota384_pt256_pair_reg_s1", true],
+    ["jax_v3_v35", "v3_sota384_pt256_pf_kd_s0", true],
+    ["jax_v3_v35", "v3_sota384_pt256_pf_reg_s0", true],
+    ["jax_v3_v35", "v3_sota384_pt_causaltf_s0", true],
+    ["jax_v3_v35", "v3_sota384_pt_pair_s0", true],
+    ["jax_raw_gbdt", "gbdt_expl_bin_v3_lgb", false],
+    ["jax_raw_gbdt", "gbdt_rich_v1_cb", false],
+    ["jax_raw_gbdt", "gbdt_xendcg_v2_lgb", false]
+  ],
+  "upf_stems": [
+    "v35_true_pf384_kd2_s0",
+    "v35_true_pf384_kd2_s0_ft",
+    "v3_sota384_pt256_pf_kd_s0",
+    "v3_sota384_pt256_pf_reg_s0",
+    "gbdt_v35_expl_pf_xendcg",
+    "gbdt_v35_expl_pf_bin",
+    "v35_pt256_pair_tvt_kd2_s0",
+    "v35_bigru384_pair_tvt_kd2_s0",
+    "v35_bigru384_pair_tvt_kd2_s0_ft"
+  ]
+}

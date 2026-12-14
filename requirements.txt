@@ -1,0 +1,8 @@
+numpy>=1.26.0
+polars>=1.0.0
+scipy>=1.11.0
+lightgbm>=4.3.0
+catboost>=1.2.5
+numba>=0.59.0
+jax>=0.4.30
+optax>=0.2.2

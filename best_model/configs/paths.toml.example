@@ -1,0 +1,25 @@
+# Path configuration for best_model/src/scripts/{01_flatten.py,02_build_features.py}
+# Copy to paths.toml and set AVITO_PATHS=best_model/configs/paths.toml
+root = "."
+
+[configs]
+recipes = "best_model/configs"
+ensembles = "blend/configs"
+
+[data]
+raw = "./data/avito/competition"
+competition = "./data/avito/competition"
+flat = "./data/hv/flat"
+features = "./data/hv/feats"
+feature_cache = "./data/hv/feature_cache"
+quarantine = "./data/hv/feats_quarantine"
+
+[outputs]
+predictions = "./outputs/predictions"
+submissions = "./outputs/submissions"
+runs = "./outputs/runs"
+member_logs = "./outputs/runs/logs"
+
+[exploration]
+position_proxy = "./data/hv/exploration/posproxy_refit.txt"
+probability = "./data/hv/exploration/train_prandom.npz"
